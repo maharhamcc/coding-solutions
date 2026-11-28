@@ -63,9 +63,9 @@ C++
 ## Solution
 
 **Language:** C++  
-**Runtime:** 1 ms (beats 66.56%)  
-**Memory:** 13.1 MB (beats 53.51%)  
-**Submitted:** 2026-11-28T13:33:28.629Z  
+**Runtime:** 2 ms (beats 47.21%)  
+**Memory:** 17.5 MB (beats 20.91%)  
+**Submitted:** 2026-11-28T13:47:53.373Z  
 
 ```cpp
 class Solution {
@@ -82,22 +82,35 @@ public:
         return true;
     }
 
-    void dfs(int si,int sj,vector<vector<int>>& grid)
+    void bfs(int si,int sj,vector<vector<int>>& grid)
     {
-        
+        queue<pair<int,int>>q;
+        q.push({si,sj});
         vis[si][sj]=true;
-        for(int i=0;i<4;i++)
+        while(!q.empty())
         {
-            int ci,cj;
-            ci=si+movement[i].first;
-            cj=sj+movement[i].second;
-            if(!is_valid(ci,cj))
-            flag=false;
-            if(is_valid(ci,cj) && !vis[ci][cj] && grid[ci][cj]==0)
+            pair<int,int>par=q.front();
+            q.pop();
+
+            int par_i=par.first;
+            int par_j=par.second;
+
+            for(int i=0;i<4;i++)
             {
-                dfs(ci,cj,grid);
+                int ci=par_i+movement[i].first;
+                int cj=par_j+movement[i].second;
+
+                if(!is_valid(ci,cj))
+                    flag=false;
+                
+                if(is_valid(ci,cj) && !vis[ci][cj] && grid[ci][cj]==0)
+                {
+                    q.push({ci,cj});
+                    vis[ci][cj]=true;
+                }
             }
         }
+        
     }
     int closedIsland(vector<vector<int>>& grid) {
         m=grid.size();
@@ -111,7 +124,7 @@ public:
                 if(!vis[i][j] && grid[i][j]==0)    //ei problem a 0 holo land tai
                 {
                     flag=true;
-                    dfs(i,j,grid);
+                    bfs(i,j,grid);
                     if(flag==true)            // flag true thaka mane closed island ache 
                     closed_islands++;
                 }
