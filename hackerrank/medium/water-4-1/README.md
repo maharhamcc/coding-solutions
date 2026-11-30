@@ -59,7 +59,7 @@ In the first test case, you can choose index 1 and 5 that can hold the most wate
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-30T05:52:38.612Z  
+**Submitted:** 2026-11-30T06:43:53.643Z  
 
 ```cpp
 #include<bits/stdc++.h>
@@ -73,33 +73,28 @@ int main()
         int n;
         cin>>n;
         int arr[n];
-        int sorted_arr[n];
-        int mx1=0,mx2=0;
+        int first_h=-1,second_h=-1;
         int ans_i=-1,ans_j=-1;
         for(int i=0;i<n;i++)
-        {
             cin>>arr[i];
-            sorted_arr[i]=arr[i];
-        }
-        sort(sorted_arr,sorted_arr+n,greater<int>());
         for(int i=0;i<n;i++)
         {
-            if(arr[i]==sorted_arr[0])
+            if(arr[i]>first_h)
             {
-                if(ans_i==-1)
+                second_h=first_h;
+                ans_j=ans_i;
+                first_h=arr[i];
                 ans_i=i;
-                else
-                ans_j=i;
             }
-            else if(arr[i]==sorted_arr[1])
+            else if(arr[i]>second_h)
             {
-                if(ans_i==-1)
-                ans_i=i;
-                else
+                second_h=arr[i];
                 ans_j=i;
             }
         }
-        cout<<min({ans_i,ans_j})<<" "<<max({ans_i,ans_j})<<endl;
+        if(ans_i>ans_j)
+        swap(ans_i,ans_j);
+        cout<<ans_i<<" "<<ans_j<<endl;
 
     }
     return 0;
