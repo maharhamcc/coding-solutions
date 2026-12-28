@@ -53,9 +53,9 @@ Vasya VasyaPetrov123
 ## Solution
 
 **Language:** C++  
-**Runtime:** 78 ms  
-**Memory:** 0 KB  
-**Submitted:** 2026-12-28T17:29:34.560Z  
+**Runtime:** 109 ms  
+**Memory:** 0 KB  
+**Submitted:** 2026-12-28T17:32:12.549Z  
 
 ```cpp
 #include<bits/stdc++.h>
@@ -76,7 +76,7 @@ int main()
             if(it.second==od[i])
             {
                 m[it.first]=nw[i];
-                flag=true;
+                flag=true;                 
             }
         }
         if(!flag)
@@ -85,7 +85,9 @@ int main()
 
     cout<<m.size()<<endl;
     for(auto it:m)
+    {
         cout<<it.first<<" "<<it.second<<endl;
+    }
     return 0;
 }
 ```
