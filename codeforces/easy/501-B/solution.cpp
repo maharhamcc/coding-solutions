@@ -16,7 +16,7 @@ int main()
             if(it.second==od[i])
             {
                 m[it.first]=nw[i];
-                flag=true;
+                flag=true;                 
             }
         }
         if(!flag)
@@ -25,6 +25,8 @@ int main()
 
     cout<<m.size()<<endl;
     for(auto it:m)
+    {
         cout<<it.first<<" "<<it.second<<endl;
+    }
     return 0;
 }
